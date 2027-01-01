@@ -84,16 +84,20 @@ tool*
 """.strip()
 
 
+def reset_proximity_state(session_state):
+    """Restore proximity controls even when the checkbox was unchecked."""
+    session_state["proximity_kw"] = True
+    session_state["pd"] = 2
+    session_state["pf"] = "tiab"
+
+
 # reset form button callback
 def reset_form():
     if st.session_state.get("mesh_sh", False):
         st.session_state["mesh_sh"] = False
         st.session_state["majr"] = False
         st.session_state["noexp"] = False
-    if st.session_state.get("proximity_kw", False):
-        st.session_state["proximity_kw"] = True
-        st.session_state["pd"] = 2
-        st.session_state["pf"] = "tiab"
+    reset_proximity_state(st.session_state)
     if st.session_state.get("intersection_kw", False):
         st.session_state["intersection_kw"] = False
         st.session_state["sf"] = "tw"
